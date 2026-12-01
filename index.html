@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04241a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>بفكرٍ واعٍ… لوطنٍ آمن | مدرسة المبادئ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: وطني، دافئ، موجّه للطالبات وأولياء الأمور
+   IDEA: الإمارات كما تُرى من الفضاء — الأرض (ناسا) فوق ليل أخضر عميق
+   PICTURE: كرة أرضية من ناسا تطفو مع هالة بألوان العلم
+   COLOUR/TYPE: أخضر ليلي #04241a، أخضر العلم #00843d، أحمر #d21034، أبيض؛ Reem Kufi للعناوين و Tajawal للنص
+   LAYOUT: شريط تنقل، بطل بالكرة، أقسام كاملة العرض، نموذج في عمود هادئ */
+:root{--night:#04241a;--night2:#073626;--green:#00843d;--red:#d21034;--gold:#c9a227;--ink:#0f1d17;--paper:#f6f8f4;--card:#fff;--muted:#5b6b63;--line:#dfe7e1}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:17px/1.75 "Tajawal",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","Tajawal",sans-serif;line-height:1.2;margin:0 0 .4em;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.flagbar{height:6px;display:grid;grid-template-columns:1fr 3fr}
+.flagbar i:first-child{background:var(--red)}.flagbar i:last-child{background:linear-gradient(var(--green) 33%,#fff 33% 66%,#000 66%)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(4,36,26,.92);backdrop-filter:blur(8px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.mini-flag{width:34px;height:22px;border-radius:3px;display:grid;grid-template-columns:1fr 3fr;overflow:hidden;box-shadow:0 0 0 1px #ffffff40}
+.mini-flag i:first-child{background:var(--red)}.mini-flag i:last-child{background:linear-gradient(var(--green) 33.3%,#fff 33.3% 66.6%,#000 66.6%)}
+.links{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;opacity:.88}
+.links a:hover,.links a:focus-visible{background:#ffffff1a;opacity:1}
+/* hero */
+.hero{background:radial-gradient(1200px 600px at 20% 30%,#0b4a34 0,var(--night) 60%) ;color:#fff;position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 10% 20%,#fff9,transparent),radial-gradient(1px 1px at 70% 15%,#fff8,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff7,transparent),radial-gradient(1px 1px at 85% 60%,#fff9,transparent),radial-gradient(1px 1px at 25% 55%,#fff6,transparent),radial-gradient(1px 1px at 55% 35%,#fff7,transparent),radial-gradient(1.5px 1.5px at 92% 88%,#fff8,transparent);opacity:.8}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:32px;min-height:min(86vh,760px);padding-block:48px}
+.school{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border:1px solid #ffffff26;padding:6px 14px;border-radius:999px;font-size:15px}
+.hero h1{font-size:clamp(40px,6vw,72px);margin:.35em 0 .2em}
+.hero p.sub{font-size:clamp(18px,2vw,22px);opacity:.9;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:14px;border:0;font:700 17px "Tajawal";cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.red{background:var(--red);color:#fff}.btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff40}
+.btn.green{background:var(--green);color:#fff}.btn.light{background:#fff;color:var(--night);border:1px solid var(--line)}
+.globe-box{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin-inline:auto}
+.halo{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(from 200deg,var(--red),var(--green),#fff,#111,var(--red));filter:blur(28px);opacity:.45;animation:spin 30s linear infinite}
+.globe{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:inset -30px -20px 60px #000a,0 0 60px #4fc3ff40;background:radial-gradient(circle at 35% 35%,#3d8fd6,#0b2d5c 70%)}
+.globe img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02)}
+.globe-pin{position:absolute;top:43%;left:63%;display:flex;align-items:center;gap:6px;transform:translate(-50%,-50%);font-weight:800;font-size:14px;color:#fff;text-shadow:0 1px 4px #000}
+.globe-pin b{width:14px;height:14px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 #d21034aa;animation:ping 2s infinite}
+.credit{position:absolute;bottom:-28px;inset-inline:0;text-align:center;font-size:13px;opacity:.65}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 #d21034aa}100%{box-shadow:0 0 0 18px #d2103400}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.globe-box{animation:float 7s ease-in-out infinite}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+.stat{background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font:700 clamp(26px,3vw,34px) "Reem Kufi"}
+.stat span{font-size:14px;opacity:.85}
+.anthem{margin-top:18px;display:none}.anthem audio{width:100%;max-width:420px}
+/* sections */
+.kicker{color:var(--green);font-weight:800;font-size:15px}
+.title{font-size:clamp(30px,4vw,46px)}
+.lead{color:var(--muted);max-width:720px;margin:0 0 30px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 1px 0 #0000000a}
+.aw{cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
+.aw .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#e9f5ee;margin-bottom:12px}
+.aw h3{font-size:22px}
+.aw .more{max-height:0;overflow:hidden;transition:max-height .35s;color:var(--muted)}
+.aw[aria-expanded=true] .more{max-height:260px}
+.aw .tap{font-size:14px;color:var(--green);font-weight:700}
+.aw[aria-expanded=true] .tap{display:none}
+.challenge{margin-top:28px;background:var(--night);color:#fff;border-radius:24px;padding:clamp(20px,3vw,34px)}
+.q-text{font-size:21px;font-weight:700;margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{min-height:48px;text-align:start;padding:12px 16px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff0f;color:#fff;font:500 17px "Tajawal";cursor:pointer}
+.opt.ok{background:#00843d;border-color:#00843d}.opt.no{background:#d2103455;border-color:var(--red)}
+.fb{min-height:28px;margin-top:12px;font-weight:700}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.motto{text-align:center;font:700 clamp(22px,3vw,30px) "Reem Kufi";color:var(--green);margin-top:34px}
+/* duty */
+.duty{background:#fff}
+.article{background:linear-gradient(135deg,var(--night),#0b4a34);color:#fff;border-radius:24px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden;margin-bottom:26px}
+.article::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:10px;background:var(--red)}
+.article blockquote{margin:0;font:700 clamp(22px,3vw,32px)/1.6 "Reem Kufi"}
+.article small{display:block;margin-top:12px;opacity:.85;font-size:15px}
+.commit{display:flex;gap:14px;align-items:flex-start}
+.commit .n{flex:none;width:42px;height:42px;border-radius:12px;background:var(--green);color:#fff;display:grid;place-items:center;font:700 20px "Reem Kufi"}
+.commit h3{font-size:19px;margin:0}.commit p{margin:4px 0 0;color:var(--muted);font-size:16px}
+/* heroes */
+.heroes{background:var(--night);color:#fff}
+.heroes .lead{color:#cfe0d7}
+.hcard{background:#ffffff0d;border:1px solid #ffffff22;border-radius:20px;padding:22px}
+.hcard svg{width:56px;height:56px;margin-bottom:10px}
+.hcard h3{font-size:21px}.hcard p{margin:0;color:#d3e2da;font-size:16px}
+.martyr{margin-top:22px;border-radius:22px;padding:24px;background:linear-gradient(90deg,#d2103430,#ffffff08);border:1px solid #d2103466;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.martyr b{font:700 26px "Reem Kufi"}
+/* messages */
+.formwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+label .opt-t{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;font:16px "Tajawal";padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px #00843d26}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+.counter{text-align:left;font-size:13px;color:var(--muted)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;text-align:center;color:var(--muted);cursor:pointer;background:#fafcfa}
+.drop.has{border-color:var(--green);color:var(--green);font-weight:700}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.msg-err{color:var(--red);font-weight:700;min-height:24px;margin-top:10px}
+.side{position:sticky;top:84px}
+.cert-preview{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.cert-preview .top{background:var(--night);color:#fff;padding:16px 18px}
+.cert-preview ul{margin:0;padding:16px 34px 18px 18px;color:var(--muted);font-size:16px}
+.demo{background:#fff6d8;border:1px solid #f0d77a;padding:10px 14px;border-radius:12px;font-size:15px;margin-bottom:12px;display:none}
+/* wall */
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.wcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;position:relative}
+.wcard::before{content:"”";position:absolute;top:2px;inset-inline-end:14px;font:700 60px Georgia;color:#00843d22}
+.wcard p{margin:0 0 12px;white-space:pre-wrap}
+.wcard .who{font-size:14px;color:var(--muted);font-weight:700}
+.wcard a{font-size:14px;color:var(--green);font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:28px;border:1px dashed var(--line);border-radius:18px;grid-column:1/-1}
+/* modal */
+.modal{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:22px;max-width:920px;width:100%;max-height:94vh;overflow:auto;padding:20px}
+.mbox canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.mbox h3{font-size:24px;color:var(--green)}
+.mact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sending{display:none;position:fixed;inset:0;background:#04241ae6;z-index:60;color:#fff;align-items:center;justify-content:center;flex-direction:column;gap:14px;font-weight:700;text-align:center;padding:20px}
+.sending.open{display:flex}
+.spinner{width:56px;height:56px;border-radius:50%;border:5px solid #ffffff33;border-top-color:#fff;animation:spin 1s linear infinite}
+footer{background:#021610;color:#cfe0d7;font-size:15px;padding:34px 0}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+footer small{display:block;opacity:.75;margin-top:8px;font-size:13px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;text-align:center}.btns{justify-content:center}.globe-box{max-width:260px;order:-1}.grid3,.wall{grid-template-columns:1fr 1fr}.formwrap{grid-template-columns:1fr}.side{position:static}footer .wrap{grid-template-columns:1fr}}
+@media(max-width:600px){.grid3,.wall{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}form .row{grid-template-columns:1fr}.brand span{display:none}.links a{padding:8px 9px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="flagbar"><i></i><i></i></div>
+<nav><div class="wrap">
+  <a class="brand" href="#home" style="text-decoration:none"><span class="mini-flag"><i></i><i></i></span><span>الدفاع عن الوطن</span></a>
+  <div class="links">
+    <a href="#home">الرئيسية</a><a href="#awareness">الوعي الفكري</a><a href="#duty">واجبنا</a><a href="#heroes">حماة الوطن</a><a href="#messages">رسائلكم</a>
+  </div>
+</div></nav>
+
+<!-- ===== الرئيسية ===== -->
+<header class="hero" id="home">
+  <div class="stars"></div>
+  <div class="wrap">
+    <div>
+      <span class="school"><span class="mini-flag" style="width:24px;height:16px"><i></i><i></i></span><span id="schoolName">مدرسة المبادئ للتعليم الأساسي والثانوي</span></span>
+      <h1>بفكرٍ واعٍ…<br>لوطنٍ آمن</h1>
+      <p class="sub">وعيٌ يحمي، وفكرٌ يبني، وانتماءٌ يثمر — لأن الإمارات أمانة في قلوبنا.</p>
+      <div class="btns">
+        <a class="btn red" href="#messages">شاركونا رسالتكم للوطن</a>
+        <a class="btn ghost" href="#awareness">تعرّفوا على الوعي الفكري</a>
+      </div>
+      <div class="anthem" id="anthem"><audio controls preload="none" src="assets/anthem.mp3"></audio></div>
+      <div class="stats">
+        <div class="stat"><b id="sMsg">0</b><span>رسالة حب</span></div>
+        <div class="stat"><b id="sVid">0</b><span>مقطع مُشارَك</span></div>
+        <div class="stat"><b>6</b><span>قيم للوعي</span></div>
+        <div class="stat"><b>43</b><span>مادة من الدستور</span></div>
+      </div>
+    </div>
+    <div class="globe-box" aria-label="كرة أرضية تظهر شبه الجزيرة العربية">
+      <div class="halo"></div>
+      <div class="globe"><img id="earth" alt="" src="assets/earth.jpg"></div>
+            <div class="credit">صورة الأرض: NASA (ملكية عامة)</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== الوعي الفكري ===== -->
+<section class="band" id="awareness">
+  <div class="wrap">
+    <div class="kicker">الوعي الفكري</div>
+    <h2 class="title">عقلٌ واعٍ… درعٌ للوطن</h2>
+    <p class="lead">الدفاع عن الوطن يبدأ من الفكر: كيف نفكّر، وماذا نصدّق، وماذا نشارك. اضغطي على كل بطاقة لتقرئي المزيد.</p>
+    <div class="grid3" id="awGrid"></div>
+
+    <div class="challenge" id="challenge">
+      <div class="kicker" style="color:#9fe3bd">تحدٍّ قصير</div>
+      <h3 style="font-size:28px">ماذا تفعلين لو…؟</h3>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <div class="qnav"><span id="qNum"></span><button class="btn light" id="qNext" type="button">السؤال التالي</button></div>
+    </div>
+    <p class="motto">الوطن أمانة… وحمايته شرف</p>
+  </div>
+</section>
+
+<!-- ===== واجبنا ===== -->
+<section class="band duty" id="duty">
+  <div class="wrap">
+    <div class="kicker">واجبنا تجاه الوطن</div>
+    <h2 class="title">مسؤوليةٌ نحملها… وأمانةٌ نصونها</h2>
+    <div class="article">
+      <blockquote>«الدفاع عن الاتحاد فرض مقدس على كل مواطن، وأداء الخدمة العسكرية شرف للمواطنين ينظمه القانون»</blockquote>
+      <small>المادة (43) من دستور دولة الإمارات العربية المتحدة — وتأكيداً لها صدر القانون الاتحادي رقم (6) لسنة 2014 في شأن الخدمة الوطنية والاحتياطية.</small>
+    </div>
+    <div class="grid3" id="commitGrid"></div>
+  </div>
+</section>
+
+<!-- ===== حماة الوطن ===== -->
+<section class="band heroes" id="heroes">
+  <div class="wrap">
+    <div class="kicker" style="color:#9fe3bd">حماة الوطن</div>
+    <h2 class="title">شكراً لأبطالنا… درع الاتحاد الحصين</h2>
+    <p class="lead">تحية إجلال لرجال قواتنا المسلحة وكل من يسهر على أمن الإمارات برّاً وبحراً وجوّاً.</p>
+    <div class="grid3" id="heroGrid"></div>
+    <div class="martyr">
+      <svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true"><path d="M24 4c3 6 10 8 10 16a10 10 0 0 1-20 0c0-4 2-6 4-8 0 4 2 6 4 6-2-6 2-10 2-14z" fill="#d21034"/><rect x="14" y="36" width="20" height="6" rx="2" fill="#fff"/></svg>
+      <div><b>يوم الشهيد — 30 نوفمبر</b><div style="opacity:.9">نستذكر بفخرٍ شهداء الإمارات الذين بذلوا أرواحهم فداءً للوطن؛ ذكراهم وسام على صدر كل إماراتي.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== الرسائل ===== -->
+<section class="band" id="messages">
+  <div class="wrap">
+    <div class="kicker">رسائل في حب الوطن</div>
+    <h2 class="title">كلماتٌ من القلب… إلى وطنٍ يسكن القلب</h2>
+    <p class="lead">اكتبوا رسالتكم أو أرفقوا مقطعاً قصيراً، وتصلكم <b>شهادة شكر وتقدير فوراً</b> عند المشاركة، وتُرسل نسخة PDF إلى بريد ولي الأمر.</p>
+    <div class="demo" id="demoNote">وضع التجربة: لم يُربط رابط Google Apps Script بعد — الشهادة تعمل، لكن الرسائل لا تُحفظ في الدرايف.</div>
+    <div class="formwrap">
+      <form class="card" id="msgForm" novalidate>
+        <div class="row">
+          <div><label for="role">الصفة</label>
+            <select id="role" required><option value="">اختاري…</option><option>طالبة</option><option>ولي أمر</option><option>معلمة</option><option>موظفة إدارية</option></select></div>
+          <div><label for="name">الاسم الكامل</label><input id="name" autocomplete="name" required maxlength="60" placeholder="اسم المشارك/ة كما يظهر في الشهادة"></div>
+        </div>
+        <div id="studentBox">
+          <div id="studentNameBox" style="display:none"><label for="student">اسم الطالبة</label><input id="student" maxlength="60" placeholder="اسم ابنتك الطالبة"></div>
+          <div class="row">
+            <div><label for="grade">الصف</label><select id="grade"><option value="">اختاري…</option></select></div>
+            <div><label for="section">الشعبة <span class="opt-t">(اختياري)</span></label><input id="section" maxlength="10" placeholder="مثال: 6A"></div>
+          </div>
+        </div>
+        <label for="email">بريد ولي الأمر <span class="opt-t">(لاستلام الشهادة PDF)</span></label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com">
+        <label for="msg">رسالتك للوطن</label>
+        <textarea id="msg" maxlength="600" placeholder="اكتبي رسالتك للإمارات…"></textarea>
+        <div class="counter"><span id="cnt">0</span> / 600</div>
+        <label>أرفقي مقطعاً <span class="opt-t">(اختياري — حتى 25 ميغابايت)</span></label>
+        <div class="drop" id="drop" tabindex="0" role="button">اضغطي لاختيار مقطع فيديو قصير</div>
+        <input type="file" id="file" accept="video/*" hidden>
+        <p class="note">تُراجَع المشاركات قبل نشرها على «جدار الوطن»، ويظهر الاسم الأول والصف فقط.</p>
+        <div class="msg-err" id="err" aria-live="assertive"></div>
+        <button class="btn green" style="width:100%;margin-top:6px" type="submit">إرسال الرسالة واستلام الشهادة</button>
+      </form>
+      <aside class="side">
+        <div class="cert-preview">
+          <div class="top"><b style="font:700 20px 'Reem Kufi'">ماذا يحدث بعد الإرسال؟</b></div>
+          <ul>
+            <li>تُحفظ مشاركتك مباشرة في ملف المدرسة على Google Drive.</li>
+            <li>تظهر لك شهادة الشكر فوراً بتاريخ ووقت المشاركة، للتحميل PDF أو صورة.</li>
+            <li>تُرسل نسخة من الشهادة إلى بريد ولي الأمر.</li>
+            <li>تُنشر رسالتك على جدار الوطن بعد اعتمادها.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <h3 style="font-size:30px;margin-top:56px">جدار الوطن</h3>
+    <div class="wall" id="wall"><div class="empty">جارٍ تحميل الرسائل…</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b style="font:700 20px 'Reem Kufi';color:#fff" id="fSchool">مدرسة المبادئ للتعليم الأساسي والثانوي</b>
+      <div>مديرة المدرسة: <span id="fPrincipal">أ. روية الساعدي</span> — <span id="fDept">قسم الذكاء الاصطناعي والتكنولوجيا</span></div>
+      <small>صورة الكرة الأرضية: NASA — «The Blue Marble» (ملكية عامة). نص المادة 43: دستور دولة الإمارات العربية المتحدة.</small>
+    </div>
+    <div style="text-align:left"><a href="admin.html" style="opacity:.7;font-size:14px">لوحة الإدارة</a></div>
+  </div>
+</footer>
+
+<!-- شهادة -->
+<div class="modal" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+  <div class="mbox">
+    <h3 id="certTitle">شكراً لمشاركتك! هذه شهادتك</h3>
+    <p id="certInfo" style="margin:0 0 12px;color:var(--muted)"></p>
+    <canvas id="cert" width="1754" height="1240"></canvas>
+    <div class="mact">
+      <button class="btn green" id="dlPdf" type="button">تحميل الشهادة PDF</button>
+      <button class="btn light" id="dlPng" type="button">تحميل كصورة</button>
+      <button class="btn light" id="closeCert" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+<div class="sending" id="sending"><div class="spinner"></div><div id="sendTxt">جارٍ إرسال مشاركتك…</div></div>
+
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const C = window.APP_CONFIG || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LIVE = !!(C.SCRIPT_URL && /^https:\/\/script\.google\.com\//.test(C.SCRIPT_URL));
+if (C.SCHOOL) { $("schoolName").textContent = C.SCHOOL; $("fSchool").textContent = C.SCHOOL; }
+if (C.PRINCIPAL) $("fPrincipal").textContent = C.PRINCIPAL;
+if (C.DEPARTMENT) $("fDept").textContent = C.DEPARTMENT;
+if (!LIVE) $("demoNote").style.display = "block";
+
+/* صورة الأرض: ملف محلي ← ناسا ← ويكيميديا (صورة ناسا) ← رسم */
+const earthSrcs = [
+  "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57723/globe_east_540.jpg",
+  "https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=900"
+];
+$("earth").addEventListener("error", e => { const n = earthSrcs.shift(); if (n) e.target.src = n; else e.target.style.display = "none"; });
+
+/* النشيد: يظهر فقط إذا وُضع ملف assets/anthem.mp3 */
+fetch("assets/anthem.mp3", {method:"HEAD"}).then(r => { if (r.ok) $("anthem").style.display = "block"; }).catch(()=>{});
+
+/* أيقونات */
+const ico = {
+  check:'<path d="M9 17l-5-5 2-2 3 3 9-9 2 2z" fill="#00843d"/>',
+  rumor:'<path d="M3 10v4h4l5 5V5L7 10z" fill="#00843d"/><path d="M16 8l5 8M21 8l-5 8" stroke="#d21034" stroke-width="2"/>',
+  balance:'<path d="M12 3v18M5 21h14M4 9l-2 5h6zM20 9l-2 5h6z" stroke="#00843d" stroke-width="2" fill="none"/><path d="M4 9h16" stroke="#00843d" stroke-width="2"/>',
+  heart:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" fill="#d21034"/>',
+  brain:'<circle cx="12" cy="12" r="8" fill="none" stroke="#00843d" stroke-width="2"/><path d="M12 4v16M8 8c2 1 2 3 0 4s-2 3 0 4M16 8c-2 1-2 3 0 4s2 3 0 4" stroke="#00843d" stroke-width="1.6" fill="none"/>',
+  shield:'<path d="M12 2l8 4v6c0 5-4 9-8 10-4-1-8-5-8-10V6z" fill="#00843d"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/>'
+};
+const aw = [
+  ["check","التحقق من المعلومات","قبل أن تصدّقي أو تنشري: من المصدر؟ هل هو رسمي؟ متى نُشر؟ المعلومة الصحيحة تؤخذ من الجهات الرسمية ووسائل الإعلام الموثوقة."],
+  ["rumor","مكافحة الشائعات","الشائعة تنتشر حين نعيد إرسالها دون تفكير. أوقفيها عندك، ولا تكوني جسراً لها، وأبلغي الكبار إذا كانت تمسّ الوطن."],
+  ["balance","الاعتدال والوسطية","ديننا ومجتمعنا قائمان على التسامح والاعتدال؛ نرفض التطرف والكراهية، ونحترم الآخر كما علّمنا الآباء المؤسسون."],
+  ["heart","الانتماء الوطني","الانتماء أفعال لا أقوال: احترام العلم والنشيد، والمحافظة على الممتلكات، والاجتهاد في الدراسة لرفعة الإمارات."],
+  ["brain","التفكير الناقد","اسألي دائماً: لماذا؟ ومن المستفيد؟ وما الدليل؟ العقل الذي يسأل لا يُخدع بسهولة."],
+  ["shield","الوعي الرقمي","لا تشاركي بياناتك أو صور الأماكن الحساسة، ولا تتواصلي مع الغرباء، واستخدمي التقنية والذكاء الاصطناعي بمسؤولية."]
+];
+$("awGrid").innerHTML = aw.map(a => `<button type="button" class="card aw" aria-expanded="false"><div class="ic"><svg viewBox="0 0 24 24" width="30" height="30">${ico[a[0]]}</svg></div><h3>${a[1]}</h3><div class="more">${a[2]}</div><span class="tap">اضغطي للقراءة ←</span></button>`).join("");
+$("awGrid").addEventListener("click", e => { const b = e.target.closest(".aw"); if (b) b.setAttribute("aria-expanded", b.getAttribute("aria-expanded") === "true" ? "false" : "true"); });
+
+/* تحدي */
+const qs = [
+  ["وصلتك رسالة في مجموعة العائلة تقول إن «المدارس ستغلق غداً» دون ذكر مصدر.", ["أعيد إرسالها فوراً لصديقاتي","أتأكد من حسابات الجهات الرسمية قبل أي شيء","أضيف عليها تعليقاً وأنشرها"], 1, "أحسنتِ! المصدر الرسمي أولاً، والشائعة تتوقف عندك."],
+  ["رأيتِ مقطعاً يسيء إلى رموز الوطن على وسائل التواصل.", ["أشاركه لأُظهر غضبي","أتجاهله ولا أنشره، وأبلغ عنه عبر المنصة أو أخبر ولي أمري","أكتب تعليقاً مسيئاً لصاحبه"], 1, "صحيح! النشر يزيد انتشاره، والإبلاغ هو الحل الواعي."],
+  ["طلب منك شخص غريب في لعبة إلكترونية صورة لمنزلك وموقعه.", ["أرسلها لأنه لطيف","أرفض، وأحظره، وأخبر ولي أمري","أرسل صورة المدرسة بدلاً منها"], 1, "ممتاز! خصوصيتك وأمن مجتمعك خط أحمر."],
+  ["لاحظتِ عبثاً بممتلكات المدرسة من بعض الطالبات.", ["أنضم إليهن","أنصحهن بلطف وأبلغ المعلمة","لا يعنيني الأمر"], 1, "رائع! حماية الممتلكات العامة من حب الوطن."]
+];
+let qi = 0;
+function showQ(){
+  const q = qs[qi];
+  $("qText").textContent = q[0]; $("qFb").textContent = ""; $("qNum").textContent = `السؤال ${qi+1} من ${qs.length}`;
+  $("qOpts").innerHTML = q[1].map((o,i) => `<button type="button" class="opt" data-i="${i}">${o}</button>`).join("");
+}
+$("qOpts").addEventListener("click", e => {
+  const b = e.target.closest(".opt"); if (!b) return;
+  const q = qs[qi], i = +b.dataset.i;
+  [...$("qOpts").children].forEach((x,j) => { x.disabled = true; if (j === q[2]) x.classList.add("ok"); });
+  if (i !== q[2]) { b.classList.add("no"); $("qFb").textContent = "فكّري مرة أخرى… الإجابة الواعية مظللة بالأخضر."; } else $("qFb").textContent = q[3];
+});
+$("qNext").addEventListener("click", () => { qi = (qi + 1) % qs.length; showQ(); });
+showQ();
+
+/* واجبنا */
+const commits = [
+  ["حماية أمن الوطن","لا ننشر ما يمسّ أمن الإمارات، ولا نصوّر المواقع الحساسة."],
+  ["المحافظة على الممتلكات العامة","المدرسة والحدائق والطرق ملك لنا جميعاً، نحافظ عليها كبيوتنا."],
+  ["احترام القوانين والأنظمة","الالتزام بالقانون في المدرسة والطريق والفضاء الرقمي سلوك المواطن الواعي."],
+  ["الاعتماد على المصادر الرسمية","نأخذ الأخبار من الجهات الرسمية ووسائل الإعلام الموثوقة فقط."],
+  ["الإبلاغ عن الخطر","إذا رأينا ما يهدد سلامة المجتمع نُبلغ الكبار والجهات المختصة."],
+  ["القدوة الحسنة","نمثّل الإمارات بأخلاقنا في كل مكان، داخل الوطن وخارجه."]
+];
+$("commitGrid").innerHTML = commits.map((c,i) => `<div class="card commit"><span class="n">${i+1}</span><div><h3>${c[0]}</h3><p>${c[1]}</p></div></div>`).join("");
+
+/* حماة الوطن */
+const hsvg = {
+  land:'<rect x="6" y="28" width="36" height="10" rx="5" fill="#9fe3bd"/><rect x="14" y="18" width="18" height="10" rx="3" fill="#9fe3bd"/><path d="M32 22h12" stroke="#9fe3bd" stroke-width="3"/><circle cx="12" cy="40" r="3" fill="#04241a"/><circle cx="24" cy="40" r="3" fill="#04241a"/><circle cx="36" cy="40" r="3" fill="#04241a"/>',
+  air:'<path d="M24 4l4 14 16 8v4l-16-4-2 12 5 4v3l-7-2-7 2v-3l5-4-2-12-16 4v-4l16-8z" fill="#9fe3bd"/>',
+  sea:'<path d="M6 30h36l-5 8H11z" fill="#9fe3bd"/><rect x="18" y="18" width="12" height="12" fill="#9fe3bd"/><path d="M24 8v10M24 8l8 5-8 2" stroke="#9fe3bd" stroke-width="2" fill="#d21034"/><path d="M4 42q5-3 10 0t10 0 10 0 10 0" stroke="#4fc3ff" stroke-width="2" fill="none"/>',
+  guard:'<path d="M24 4l16 6v12c0 10-7 17-16 20C15 39 8 32 8 22V10z" fill="#9fe3bd"/><path d="M24 14l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L15 21l6-1z" fill="#04241a"/>',
+  service:'<circle cx="24" cy="14" r="8" fill="#9fe3bd"/><path d="M10 44c0-9 6-15 14-15s14 6 14 15z" fill="#9fe3bd"/><rect x="18" y="32" width="12" height="4" fill="#d21034"/>',
+  police:'<path d="M24 4l6 6h8v8l6 6-6 6v8h-8l-6 6-6-6h-8v-8l-6-6 6-6v-8h8z" fill="#9fe3bd"/><circle cx="24" cy="24" r="7" fill="#04241a"/>'
+};
+const heroes = [
+  ["land","القوات البرية","حماة الأرض والحدود، بعزيمة لا تلين وجاهزية دائمة."],
+  ["air","القوات الجوية والدفاع الجوي","عيونٌ ساهرة تحرس سماء الإمارات ليل نهار."],
+  ["sea","القوات البحرية","تحمي سواحلنا ومياهنا وموانئنا وخيرات بحرنا."],
+  ["guard","الحرس الوطني","درعٌ يحمي المنشآت الحيوية ويعزّز أمن الوطن."],
+  ["service","الخدمة الوطنية والاحتياطية","مدرسة للرجولة والانضباط وغرس قيم الولاء والانتماء."],
+  ["police","رجال الأمن والشرطة","يسهرون على أمن المجتمع وسلامة كل من يعيش على هذه الأرض."]
+];
+$("heroGrid").innerHTML = heroes.map(h => `<div class="hcard"><svg viewBox="0 0 48 48" aria-hidden="true">${hsvg[h[0]]}</svg><h3>${h[1]}</h3><p>${h[2]}</p></div>`).join("");
+
+/* النموذج */
+const grades = ["KG1","KG2","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"];
+$("grade").innerHTML += grades.map(g => `<option>${g}</option>`).join("");
+$("role").addEventListener("change", () => {
+  const r = $("role").value;
+  $("studentNameBox").style.display = r === "ولي أمر" ? "block" : "none";
+  $("studentBox").style.display = (r === "معلمة" || r === "موظفة إدارية") ? "none" : "block";
+});
+$("msg").addEventListener("input", () => $("cnt").textContent = $("msg").value.length);
+let video = null;
+$("drop").addEventListener("click", () => $("file").click());
+$("drop").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
+$("file").addEventListener("change", () => {
+  const f = $("file").files[0]; video = null; $("drop").classList.remove("has"); $("err").textContent = "";
+  if (!f) { $("drop").textContent = "اضغطي لاختيار مقطع فيديو قصير"; return; }
+  if (f.size > (C.MAX_VIDEO_MB || 25) * 1048576) { $("err").textContent = `حجم المقطع أكبر من ${C.MAX_VIDEO_MB || 25} ميغابايت، اختاري مقطعاً أقصر.`; $("file").value = ""; return; }
+  video = f; $("drop").classList.add("has"); $("drop").textContent = "✓ " + f.name + " (" + (f.size/1048576).toFixed(1) + " م.ب)";
+});
+const readB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(f); });
+
+$("msgForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("err").textContent = "";
+  const d = { action:"submit", role:$("role").value, name:$("name").value.trim(), student:$("student").value.trim(), grade:$("grade").value, section:$("section").value.trim(), email:$("email").value.trim(), message:$("msg").value.trim() };
+  if (!d.role) return $("err").textContent = "اختاري الصفة.";
+  if (d.name.length < 3) return $("err").textContent = "اكتبي الاسم الكامل.";
+  if (d.role === "ولي أمر" && !d.student) return $("err").textContent = "اكتب اسم الطالبة.";
+  if ((d.role === "طالبة" || d.role === "ولي أمر") && !d.grade) return $("err").textContent = "اختاري الصف.";
+  if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return $("err").textContent = "البريد الإلكتروني غير صحيح.";
+  if (!d.message && !video) return $("err").textContent = "اكتبي رسالة أو أرفقي مقطعاً.";
+  $("sending").classList.add("open"); $("sendTxt").textContent = video ? "جارٍ رفع المقطع وإرسال مشاركتك… قد يستغرق دقيقة" : "جارٍ إرسال مشاركتك…";
+  let res = null;
+  try {
+    if (video) d.file = { name: video.name, type: video.type || "video/mp4", data: await readB64(video) };
+    if (LIVE) {
+      const r = await fetch(C.SCRIPT_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(d) });
+      res = await r.json();
+      if (!res.ok) throw new Error(res.error || "تعذّر الحفظ");
+    } else {
+      res = { ok:true, certNo: "DEMO-" + Date.now().toString().slice(-6), demo:true };
+      try { const w = JSON.parse(localStorage.getItem("demoWall") || "[]"); w.unshift({ name:d.name.split(" ")[0], grade:d.grade, role:d.role, message:d.message }); localStorage.setItem("demoWall", JSON.stringify(w.slice(0,30))); } catch(_){}
+    }
+  } catch (err) {
+    $("sending").classList.remove("open");
+    $("err").textContent = "لم تُرسل المشاركة: " + err.message + " — حاولي مرة أخرى.";
+    return;
+  }
+  $("sending").classList.remove("open");
+  showCert(d, res);
+  $("msgForm").reset(); video = null; $("drop").classList.remove("has"); $("drop").textContent = "اضغطي لاختيار مقطع فيديو قصير"; $("cnt").textContent = "0";
+  loadWall();
+});
+
+/* الشهادة */
+let lastFile = "شهادة-مشاركة";
+async function showCert(d, res){
+  const now = new Date();
+  const g = new Intl.DateTimeFormat("ar-AE-u-nu-latn", { day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Dubai" }).format(now);
+  let h = ""; try { h = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura-nu-latn", { day:"numeric", month:"long", year:"numeric", timeZone:"Asia/Dubai" }).format(now); } catch(_){}
+  const t = new Intl.DateTimeFormat("ar-AE-u-nu-latn", { hour:"numeric", minute:"2-digit", timeZone:"Asia/Dubai" }).format(now);
+  try { await document.fonts.load('700 80px "Reem Kufi"'); await document.fonts.load('700 40px "Tajawal"'); await document.fonts.load('400 40px "Tajawal"'); } catch(_){}
+  const cv = $("cert"), x = cv.getContext("2d"), W = cv.width, H = cv.height;
+  x.direction = "rtl"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillStyle = "#fbfcf8"; x.fillRect(0,0,W,H);
+  // زخرفة خلفية
+  x.save(); x.globalAlpha = .05; x.fillStyle = "#00843d"; for (let i=0;i<14;i++){ x.beginPath(); x.arc(W/2, H/2, 120+i*48, 0, Math.PI*2); x.lineWidth = 2; x.strokeStyle="#00843d"; x.stroke(); } x.restore();
+  // إطار
+  x.fillStyle = "#04241a"; x.fillRect(0,0,W,26); x.fillRect(0,H-26,W,26);
+  x.lineWidth = 6; x.strokeStyle = "#04241a"; x.strokeRect(46,46,W-92,H-92);
+  x.lineWidth = 2; x.strokeStyle = "#c9a227"; x.strokeRect(64,64,W-128,H-128);
+  // شريط العلم
+  x.fillStyle = "#d21034"; x.fillRect(W-64-60, 64, 60, H-128);
+  const sw = 3*60; x.fillStyle = "#00843d"; x.fillRect(64, 64, W-128-60, 14); x.fillStyle = "#000"; x.fillRect(64, H-78, W-128-60, 14);
+  // علم صغير
+  const fx = 140, fy = 120;
+  x.fillStyle = "#d21034"; x.fillRect(fx, fy, 40, 90);
+  x.fillStyle = "#00843d"; x.fillRect(fx+40, fy, 110, 30); x.fillStyle = "#fff"; x.fillRect(fx+40, fy+30, 110, 30); x.fillStyle = "#000"; x.fillRect(fx+40, fy+60, 110, 30);
+  x.strokeStyle = "#0002"; x.lineWidth = 2; x.strokeRect(fx, fy, 150, 90);
+  const cx = (W - 60) / 2 + 0;
+  x.fillStyle = "#04241a"; x.font = '700 34px "Tajawal"'; x.fillText(C.SCHOOL || "", cx, 150);
+  x.fillStyle = "#5b6b63"; x.font = '500 26px "Tajawal"'; x.fillText("منصة «" + (C.PROJECT || "") + "» — الدفاع عن الوطن", cx, 196);
+  x.fillStyle = "#00843d"; x.font = '700 96px "Reem Kufi"'; x.fillText("شهادة شكر وتقدير", cx, 330);
+  x.fillStyle = "#c9a227"; x.fillRect(cx-160, 400, 320, 4);
+  x.fillStyle = "#0f1d17"; x.font = '400 36px "Tajawal"';
+  x.fillText("تتقدّم إدارة المدرسة بخالص الشكر والتقدير إلى", cx, 470);
+  const title = d.role === "ولي أمر" ? "وليّ أمر الطالبة" : d.role === "طالبة" ? "الطالبة" : d.role === "معلمة" ? "المعلمة" : "الأستاذة";
+  x.fillStyle = "#d21034"; x.font = '700 40px "Tajawal"'; x.fillText(title, cx, 540);
+  x.fillStyle = "#04241a"; let fs = 92; x.font = `700 ${fs}px "Reem Kufi"`; while (x.measureText(d.name).width > W-520 && fs > 50) { fs -= 4; x.font = `700 ${fs}px "Reem Kufi"`; } x.fillText(d.name, cx, 630);
+  x.fillStyle = "#0f1d17"; x.font = '400 34px "Tajawal"';
+  let line2 = "";
+  if (d.role === "ولي أمر") line2 = `ولي أمر الطالبة: ${d.student} — الصف ${d.grade}${d.section ? " / " + d.section : ""}`;
+  else if (d.role === "طالبة") line2 = `الصف ${d.grade}${d.section ? " / " + d.section : ""}`;
+  if (line2) x.fillText(line2, cx, 715);
+  x.fillText("على المشاركة المميزة برسالة حبٍّ ووفاء للوطن، والإسهام في نشر الوعي الفكري", cx, line2 ? 790 : 730);
+  x.fillText("وتعزيز قيم الانتماء والولاء لدولة الإمارات العربية المتحدة، مع خالص التمنيات بدوام التميز.", cx, line2 ? 845 : 785);
+  x.fillStyle = "#5b6b63"; x.font = '500 28px "Tajawal"';
+  x.fillText(`تاريخ المشاركة: ${g}${h ? "  —  " + h : ""}  —  الساعة ${t}`, cx, 930);
+  // توقيع ورقم
+  x.textAlign = "center"; x.fillStyle = "#04241a"; x.font = '700 30px "Tajawal"';
+  x.fillText("مديرة المدرسة", 420, 1040); x.font = '500 30px "Tajawal"'; x.fillText(C.PRINCIPAL || "", 420, 1088);
+  x.strokeStyle = "#04241a55"; x.lineWidth = 2; x.beginPath(); x.moveTo(270, 1010); x.lineTo(570, 1010); x.stroke();
+  x.fillStyle = "#04241a"; x.font = '700 28px "Tajawal"'; x.fillText("رقم الشهادة", W-480, 1040);
+  x.font = '500 28px "Tajawal"'; x.direction = "ltr"; x.fillText(res.certNo || "", W-480, 1088); x.direction = "rtl";
+  // ختم
+  x.save(); x.translate(cx, 1060); x.strokeStyle = "#00843d"; x.lineWidth = 5; x.beginPath(); x.arc(0,0,78,0,Math.PI*2); x.stroke(); x.lineWidth = 2; x.beginPath(); x.arc(0,0,66,0,Math.PI*2); x.stroke();
+  x.fillStyle = "#00843d"; x.font = '700 24px "Reem Kufi"'; x.fillText("وطنٌ آمن", 0, -12); x.font = '500 20px "Tajawal"'; x.fillText("2026", 0, 22); x.restore();
+  lastFile = "شهادة-" + d.name.replace(/\s+/g, "-");
+  $("certInfo").textContent = res.demo ? "وضع التجربة: لم تُحفظ المشاركة في الدرايف." : (d.email ? "تم حفظ مشاركتك، وأُرسلت نسخة PDF من الشهادة إلى: " + d.email : "تم حفظ مشاركتك بنجاح. حمّلي شهادتك الآن.");
+  $("certModal").classList.add("open"); $("dlPdf").focus();
+}
+function dl(href, name){ const a = document.createElement("a"); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+$("dlPng").addEventListener("click", () => dl($("cert").toDataURL("image/png"), lastFile + ".png"));
+$("dlPdf").addEventListener("click", () => {
+  if (!window.jspdf) return dl($("cert").toDataURL("image/png"), lastFile + ".png");
+  const pdf = new window.jspdf.jsPDF({ orientation:"landscape", unit:"mm", format:"a4" });
+  pdf.addImage($("cert").toDataURL("image/jpeg", .95), "JPEG", 0, 0, 297, 210);
+  pdf.save(lastFile + ".pdf");
+});
+$("closeCert").addEventListener("click", () => $("certModal").classList.remove("open"));
+$("certModal").addEventListener("click", e => { if (e.target === $("certModal")) $("certModal").classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("certModal").classList.remove("open"); });
+
+/* جدار الوطن + الإحصاءات */
+function countUp(el, n){ const s = +el.textContent || 0; const t0 = performance.now(); const f = now => { const p = Math.min(1, (now - t0) / 900); el.textContent = Math.round(s + (n - s) * p); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function renderWall(items){
+  if (!items.length) { $("wall").innerHTML = '<div class="empty">كوني أول من يكتب رسالة للوطن 🇦🇪</div>'; return; }
+  $("wall").innerHTML = items.map(m => `<div class="wcard"><p>${esc(m.message)}</p>${m.video ? `<p><a href="${esc(m.video)}" target="_blank" rel="noopener">▶ مشاهدة المقطع</a></p>` : ""}<div class="who">${esc(m.name)}${m.grade ? " — الصف " + esc(m.grade) : ""} · ${esc(m.role)}</div></div>`).join("");
+}
+async function loadWall(){
+  if (!LIVE) { let w = []; try { w = JSON.parse(localStorage.getItem("demoWall") || "[]"); } catch(_){} renderWall(w); countUp($("sMsg"), w.length); return; }
+  try {
+    const r = await fetch(C.SCRIPT_URL + "?action=wall"); const j = await r.json();
+    renderWall(j.items || []); countUp($("sMsg"), j.stats?.messages || 0); countUp($("sVid"), j.stats?.videos || 0);
+  } catch (_) { $("wall").innerHTML = '<div class="empty">تعذّر تحميل الرسائل الآن.</div>'; }
+}
+loadWall();
+}
+</script>
+</body>
+</html>
